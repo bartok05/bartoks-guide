@@ -132,7 +132,7 @@ function md(text){
   }).join('');
 }
 const sorted=()=>Object.entries(pages).sort((a,b)=>a[1].title.localeCompare(b[1].title));
-const card=([id,p])=>`<a class="card" href="#${id}">${esc(p.title)}<small>${esc(p.category)}${p.summary?' · '+esc(p.summary):''}</small></a>`;
+const card=([id,p])=>`<a class="card" href="#${id}">${esc(p.title)}<small>${p.category==='Subclasses'?esc(p.summary):esc(p.category)+(p.summary?' · '+esc(p.summary):'')}</small></a>`;
 const kids=id=>sorted().filter(([,p])=>p.parent===id);
 function side(){
   const q=$('q').value.trim().toLowerCase();
