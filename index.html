@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bartok's Guide to the Canvas and it's Wonders</title>
-<meta name="claude:search" content="A wiki for a homebrew tabletop RPG expansion for D&D 5.5e. Readers browse and search subclasses, species, feats, spells, items and rules; the author adds and edits entries in the page. Parchment-style compendium.">
+<title>Bartok's Unearthed Wonders</title>
+<meta name="claude:search" content="A wiki of homebrew tabletop RPG content for D&D 5.5e, starting with The Canvas. Readers browse and search subclasses, species, feats, spells, items and rules; the author adds and edits entries in the page. Parchment-style compendium.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 :root{--bg:#f6f6fb;--card:#fff;--ink:#1c1b29;--mute:#686780;--acc:#6541d8;--line:#e3e2ee}
@@ -64,9 +64,36 @@ table{border:1px solid var(--line)}td,th{border:0}tr:nth-child(even) td{backgrou
 #wn.fresh{background:linear-gradient(90deg,#a3293a,#6b3fb0,#1d6f78,#a3293a);background-size:300% 100%;color:#fff;border:1px solid var(--acc);animation:flow 6s linear infinite,glow 1.8s ease-in-out infinite}
 @keyframes glow{0%,100%{box-shadow:0 0 3px #e0b25c66}50%{box-shadow:0 0 18px #e0b25c}}
 @media(prefers-reduced-motion:reduce){#wn.fresh{animation:none}}
-</style><style>html body,body input,body select,body textarea,body button,body small,body summary{font-family:"Libre Baskerville",Georgia,serif}</style><style>.ci{width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:.3em;color:var(--acc)}</style></head><body>
+</style><style>html body,body input,body select,body textarea,body button,body small,body summary{font-family:"Libre Baskerville",Georgia,serif}</style><style>.ci{width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:.3em;color:var(--acc)}</style><style>
+#land{display:none}
+body.landing #land{display:block;height:200vh;height:200svh}
+body.landing .wrap{position:fixed;top:0;left:0;right:0;visibility:hidden;opacity:0}
+body.landing .wrap.in{visibility:visible;opacity:1}
+body.landing main{display:none}
+#big{position:fixed;top:0;left:0;margin:0;width:max-content;max-width:92vw;text-align:center;font-size:clamp(2.2rem,6.5vw,4.6rem);line-height:1.2;transform-origin:0 0;z-index:3;pointer-events:none}
+#enter{position:fixed;left:50%;top:55%;transform:translate(-50%,-50%);z-index:3;white-space:nowrap;text-decoration:none;font-variant:small-caps;font-weight:700;font-size:clamp(1.6rem,4vw,2.4rem);padding:1rem 3.5rem;border-radius:14px;color:#fff;border:2px solid var(--acc);background:linear-gradient(90deg,#a3293a,#6b3fb0,#1d6f78,#a3293a);background-size:300% 100%;animation:flow 8s linear infinite;box-shadow:0 0 30px #6b3fb080}
+#enter:hover{box-shadow:0 0 40px #e0b25c}
+#hint{position:fixed;left:0;right:0;bottom:2rem;text-align:center;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){#enter{animation:none}}
+</style><style>
+body.landing{overflow:hidden;touch-action:none;overscroll-behavior:none}
+body.landing #land{height:0}
+#hint{cursor:pointer}
+#enter{--x:0;--y:0;transform:translate(-50%,-50%) perspective(500px) translate(calc(var(--x)*5px),calc(var(--y)*4px)) rotateX(calc(var(--y)*-6deg)) rotateY(calc(var(--x)*6deg));transition:transform .18s ease-out,box-shadow .18s ease-out;box-shadow:0 14px 30px #0009,0 0 30px #6b3fb080}
+#enter:hover{box-shadow:calc(var(--x)*-18px) calc(22px - var(--y)*12px) 36px #000b,0 0 40px #e0b25c99}
+@media(prefers-reduced-motion:reduce){#enter{--x:0!important;--y:0!important;transition:none}}
+</style><style>
+header{flex-direction:column;flex-wrap:nowrap;align-items:stretch;border-bottom:0;padding-bottom:0;gap:.9rem}
+header>div:first-child{flex:none;text-align:center;border-bottom:2px solid var(--acc);padding-bottom:.9rem}
+header .search{flex:none;width:100%;margin:0;display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+header .search input{width:18rem;max-width:55%;margin:0}
+header #wn{margin:0;min-width:9rem;white-space:nowrap}
+header #side{right:auto;top:100%;width:min(18rem,100%)}
+header button{align-self:center}
+</style><style>.card{text-align:center;font-size:1.45rem;font-weight:700;font-variant:small-caps}.card b{font-weight:700}.card small{font-size:1.05rem;font-weight:400;font-variant:normal}</style></head><body>
+<div id="land"><h1 id="big">Bartok's Unearthed Wonders</h1><a id="enter" href="#canvas">The Canvas</a><div id="hint">Scroll down ↓</div></div>
 <div class="wrap">
-<header><div><a href="#home">Bartok's Guide to the Canvas and its Wonders</a><small>An expansion for D&amp;D 5.5e</small></div><div class="search"><input id="q" type="search" placeholder="Search…" aria-label="Search"><div id="side" hidden></div><a id="wn" href="#whats-new">What’s New<span id="badge" hidden>New</span></a></div></header>
+<header><div><a href="#home">Bartok's Unearthed Wonders</a><small>Homebrew for D&amp;D 5.5e</small></div><div class="search"><input id="q" type="search" placeholder="Search…" aria-label="Search"><div id="side" hidden></div><a id="wn" href="#whats-new">What’s New<span id="badge" hidden>New</span></a></div></header>
 <main id="main">Loading…</main>
 </div>
 <script src="entries.js"></script>
@@ -120,7 +147,46 @@ function mark(){
   if(location.hash==='#whats-new'&&loaded){seen=latest();try{localStorage.setItem('seenNews',seen)}catch(e){}}
   const fresh=latest()>seen;$('badge').hidden=!fresh;$('wn').classList.toggle('fresh',fresh);
 }
+let P=0,goal=0,frame=0;
+function glide(){
+  if(!document.body.classList.contains('landing'))return;
+  const big=$('big'),head=document.querySelector('header>div:first-child>a');
+  const p=P*P*(3-2*P),r=head.getBoundingClientRect();
+  const end=parseFloat(getComputedStyle(head).fontSize)/parseFloat(getComputedStyle(big).fontSize);
+  const w=big.offsetWidth,h=big.offsetHeight,sx=(document.documentElement.clientWidth-w)/2,sy=(innerHeight-h)/2;
+  const s=1+(end-1)*p,x=sx+(r.left-sx)*p,y=sy+(r.top-sy)*p;
+  big.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+  const done=p===1;big.style.visibility=done?'hidden':'';
+  document.querySelector('.wrap').classList.toggle('in',done);
+  const b=$('enter'),o=Math.max(0,(p-.4)/.6);b.style.opacity=o;b.style.visibility=o?'':'hidden';
+  $('hint').style.opacity=1-p*3;$('hint').style.visibility=p>.3?'hidden':'';
+}
+function go(to){
+  if(!document.body.classList.contains('landing')||to===goal)return;
+  goal=to;cancelAnimationFrame(frame);
+  const from=P,t0=performance.now(),ms=matchMedia('(prefers-reduced-motion:reduce)').matches?0:900*Math.abs(to-from);
+  const step=t=>{const k=ms?Math.min(1,Math.max(0,(t-t0)/ms)):1;P=from+(to-from)*k;glide();if(k<1)frame=requestAnimationFrame(step)};
+  frame=requestAnimationFrame(step);
+}
+addEventListener('resize',glide);
+addEventListener('wheel',e=>{if(e.deltaY&&!e.ctrlKey&&!e.target.closest('#side'))go(e.deltaY>0?1:0)},{passive:true});
+let ty=null;
+addEventListener('touchstart',e=>ty=e.target.closest('#side')?null:e.touches[0].clientY,{passive:true});
+addEventListener('touchmove',e=>{if(ty===null)return;const d=ty-e.touches[0].clientY;if(Math.abs(d)>10)go(d>0?1:0)},{passive:true});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,button,a'))return;
+  if(['ArrowDown','PageDown',' ','Enter'].includes(e.key))go(1);if(['ArrowUp','PageUp','Home'].includes(e.key))go(0)});
+$('hint').onclick=()=>go(1);
+$('enter').onpointermove=e=>{if(e.pointerType!=='mouse')return;const b=e.currentTarget,r=b.getBoundingClientRect();
+  const c=v=>Math.max(-1,Math.min(1,v));
+  b.style.setProperty('--x',c((e.clientX-r.left)/r.width*2-1));b.style.setProperty('--y',c((e.clientY-r.top)/r.height*2-1))};
+$('enter').onpointerleave=e=>{e.currentTarget.style.setProperty('--x',0);e.currentTarget.style.setProperty('--y',0)};
+document.fonts?.ready.then(glide);
 function show(){
+  const home=['','home'].includes(location.hash.slice(1));
+  document.body.classList.toggle('landing',home);
+  if(!home){cancelAnimationFrame(frame);P=goal=0}
+  if(!home)document.querySelector('.wrap').classList.remove('in');
+  glide();
   mark();side();if(editing||!loaded)return;
   const id=location.hash.slice(1),p=Object.hasOwn(pages,id)?pages[id]:null;
   if(p){
@@ -131,13 +197,13 @@ function show(){
   }else if(id==='whats-new'){
     const days={};
     Object.entries(pages).filter(([,p])=>newsDate(p)).sort((a,b)=>newsDate(b[1])-newsDate(a[1])).forEach(e=>{const d=new Date(newsDate(e[1])).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});(days[d]=days[d]||[]).push(e)});
-    $('main').innerHTML='<a href="#home">← Home</a><h2>What’s New</h2>'+(Object.entries(days).map(([d,l])=>`<h3>${d}</h3>`+l.map(([k,p])=>card([k,{...p,summary:p.note||p.summary}])).join('')).join('')||'<p>Nothing yet.</p>');
+    $('main').innerHTML='<a href="#canvas">← The Canvas</a><h2>What’s New</h2>'+(Object.entries(days).map(([d,l])=>`<h3>${d}</h3>`+l.map(([k,p])=>card([k,{...p,summary:p.note||p.summary}])).join('')).join('')||'<p>Nothing yet.</p>');
   }else if(id==='rules'){
     const l=sorted().filter(([,p])=>p.category==='Rules');
-    $('main').innerHTML='<a href="#home">← Home</a><h2>Rules</h2>'+(l.map(card).join('')||'<p>No rules yet.</p>')+(canEdit?'<button id="new">+ New rule</button>':'');
+    $('main').innerHTML='<a href="#canvas">← The Canvas</a><h2>Rules</h2>'+(l.map(card).join('')||'<p>No rules yet.</p>')+(canEdit?'<button id="new">+ New rule</button>':'');
     if(canEdit)$('new').onclick=()=>edit(null,'','','Rules');
   }else if(id==='subclasses'){
-    $('main').innerHTML='<a href="#home">← Home</a><h2>Subclasses</h2>'+CLASSES.map(c=>`<a class="card" href="#class-${c}">${icon(c)}${c}<small>${inClass(c).length} subclass${inClass(c).length===1?'':'es'}</small></a>`).join('');
+    $('main').innerHTML='<a href="#canvas">← The Canvas</a><h2>Subclasses</h2>'+CLASSES.map(c=>`<a class="card" href="#class-${c}">${icon(c)}${c}<small>${inClass(c).length} subclass${inClass(c).length===1?'':'es'}</small></a>`).join('');
   }else if(CLASSES.includes(id.slice(6))&&id.startsWith('class-')){
     const c=id.slice(6);
     $('main').innerHTML=`<a href="#subclasses">← All classes</a><h2>${icon(c)}${c} Subclasses</h2>${inClass(c).map(card).join('')||'<p>No subclasses yet.</p>'}${canEdit?'<button id="new">+ New subclass</button>':''}`;
@@ -145,7 +211,7 @@ function show(){
   }else{
     const top=sorted().filter(([,p])=>!Object.hasOwn(pages,p.parent||''));
     const mech=top.filter(([,p])=>!['Subclasses','Lore','Rules'].includes(p.category)),lore=top.filter(([,p])=>p.category==='Lore');
-    $('main').innerHTML=(canEdit?'<button id="new">+ New entry</button>':'')+'<h2>Player Options</h2><a class="card" href="#subclasses"><b>Subclasses</b><small>Browse by class</small></a>'+mech.map(card).join('')+'<h2>Mechanics</h2><a class="card" href="#rules"><b>Rules</b><small>How the Canvas and its Chroma work</small></a><h2>Lore</h2>'+(lore.map(card).join('')||'<p>No lore entries yet.</p>');
+    $('main').innerHTML='<h1>The Canvas</h1>'+(canEdit?'<button id="new">+ New entry</button>':'')+'<h2>Player Options</h2><a class="card" href="#subclasses"><b>Subclasses</b><small>Browse by class</small></a>'+mech.map(card).join('')+'<h2>Mechanics</h2><a class="card" href="#rules"><b>Rules</b><small>How the Canvas and its Chroma work</small></a><h2>Lore</h2>'+(lore.map(card).join('')||'<p>No lore entries yet.</p>');
     if(canEdit)$('new').onclick=()=>edit(null);
   }
 }
@@ -177,11 +243,11 @@ function edit(id,parent='',cls='',cat=''){
     $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;
       const name=f.name.replace(/[()]/g,'');
       add(`\n\n![image](${name})\n\n`);$('msg').textContent='Upload the file "'+name+'" to GitHub too, with exactly that name.';e.target.value=''}}
-  $('cancel').onclick=()=>done(id||'home');
+  $('cancel').onclick=()=>done(id||'canvas');
   $('save').onclick=async()=>{
     const title=$('t').value.trim();if(!title){$('msg').textContent='Add a title first.';return}
     let key=id;
-    if(!key){const base=/^(home|subclasses|whats-new|rules|class-.*)$/.test(slug(title))?slug(title)+'-entry':slug(title);key=base;for(let n=2;pages[key];n++)key=base+'-'+n}
+    if(!key){const base=/^(home|canvas|subclasses|whats-new|rules|class-.*)$/.test(slug(title))?slug(title)+'-entry':slug(title);key=base;for(let n=2;pages[key];n++)key=base+'-'+n}
     const doc={title,category:$('c').value,cls:$('c').value==='Subclasses'?$('cl').value:'',parent:$('pa').value,summary:$('s').value.trim(),body:$('b').value};
     const announce=$('an').checked,changed=!id||Object.keys(doc).some(k=>(doc[k]||'')!==(p[k]||''));
     if(!changed&&!announce){done(key);return}
@@ -191,11 +257,11 @@ function edit(id,parent='',cls='',cat=''){
   };
   if(id)$('del').onclick=async e=>{
     if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Click again to delete';return}
-    try{await db.doc('pages/'+id).delete();delete pages[id];done('home')}catch(x){fail()}
+    try{await db.doc('pages/'+id).delete();delete pages[id];done('canvas')}catch(x){fail()}
   };
 }
 $('q').oninput=side;
-addEventListener('hashchange',()=>{$('q').value='';editing=false;show()});
+addEventListener('hashchange',()=>{scrollTo(0,0);$('q').value='';editing=false;show()});
 if(!window.ENTRIES){$('main').textContent='entries.js is missing or has an error.'}
 else{
   pages=window.ENTRIES;loaded=true;
