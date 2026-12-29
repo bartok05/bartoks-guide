@@ -35,6 +35,7 @@ button,nav a{transition:transform .15s,background .2s,color .2s}button:hover{tra
 @keyframes flow{to{background-position:-200% 0}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+.toc{margin:1rem 0;padding:.6rem 1rem;border:1px solid var(--line);border-radius:12px}.toc summary{cursor:pointer;font-weight:700}.toc button{display:block;background:none;border:0;padding:.1rem 0;margin:0;color:var(--acc);text-align:left}.toc .H3{padding-left:1rem}h2,h3{scroll-margin-top:1rem}
 </style></head><body>
 <div class="wrap">
 <header><a href="#home">Bartok's Guide to the Canvas and its Wonders</a><small>An expansion for D&amp;D 5.5e</small></header>
@@ -45,6 +46,14 @@ button,nav a{transition:transform .15s,background .2s,color .2s}button:hover{tra
 <script>
 const CATS=['Subclasses','Species','Backgrounds','Feats','Spells','Items','Rules'];
 const CLASSES=['Artificer','Barbarian','Bard','Cleric','Druid','Fighter','Monk','Paladin','Ranger','Rogue','Sorcerer','Warlock','Wizard'];
+const ICONS={Artificer:'⚙️',Barbarian:'🪓',Bard:'🎵',Cleric:'☀️',Druid:'🌿',Fighter:'⚔️',Monk:'👊',Paladin:'🛡️',Ranger:'🏹',Rogue:'🗡️',Sorcerer:'🔮',Warlock:'👁️',Wizard:'📖'};
+const icon=c=>`<span aria-hidden="true">${ICONS[c]}</span> `;
+function toc(){
+  const heads=[...$('main').querySelectorAll('h2,h3')];if(heads.length<2)return;
+  const box=document.createElement('details');box.className='toc';box.open=true;box.innerHTML='<summary>Contents</summary>';
+  heads.forEach(h=>{const b=document.createElement('button');b.className=h.tagName;b.textContent=h.textContent;b.onclick=()=>h.scrollIntoView({behavior:'smooth'});box.append(b)});
+  $('main').querySelector('h1+small').after(box);
+}
 const inClass=c=>sorted().filter(([,p])=>p.category==='Subclasses'&&p.cls===c);
 const TEMPLATE='*Short flavor description.*\n\n## Level 3: Feature Name\nWhat it does.\n\n## Level 6: Feature Name\nWhat it does.';
 let pages={},db=null,canEdit=false,assets=null,comments=null,editing=false,loaded=false;
@@ -85,17 +94,22 @@ function show(){
   const id=location.hash.slice(1),p=Object.hasOwn(pages,id)?pages[id]:null;
   if(p){
     $('main').innerHTML=`<h1>${esc(p.title)}</h1><small>${Object.hasOwn(pages,p.parent||'')?`<a href="#${p.parent}">← ${esc(pages[p.parent].title)}</a> · `:''}${esc(p.category)} · Updated ${new Date(p.updated).toLocaleDateString()}</small>${md(p.body)}${kids(id).length?'<h2>In this entry</h2>'+kids(id).map(card).join(''):''}${canEdit?'<button id="edit">Edit</button><button id="addsub">+ Add sub-entry</button>':''}${comments?'<button id="suggest">Comment or suggest</button>':''}`;
+    if(p.category==='Subclasses')toc();
     if(comments)$('suggest').onclick=()=>window.open(window.FEEDBACK_URL,'_blank','noopener');
     if(canEdit){$('edit').onclick=()=>edit(id);$('addsub').onclick=()=>edit(null,id)}
+  }else if(id==='whats-new'){
+    const days={};
+    Object.entries(pages).sort((a,b)=>b[1].updated-a[1].updated).forEach(e=>{const d=new Date(e[1].updated).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});(days[d]=days[d]||[]).push(e)});
+    $('main').innerHTML='<a href="#home">← Home</a><h2>What’s New</h2>'+(Object.entries(days).map(([d,l])=>`<h3>${d}</h3>`+l.map(([k,p])=>card([k,{...p,summary:p.note||p.summary}])).join('')).join('')||'<p>Nothing yet.</p>');
   }else if(id==='subclasses'){
-    $('main').innerHTML='<a href="#home">← Home</a><h2>Subclasses</h2>'+CLASSES.map(c=>`<a class="card" href="#class-${c}">${c}<small>${inClass(c).length} subclass${inClass(c).length===1?'':'es'}</small></a>`).join('');
+    $('main').innerHTML='<a href="#home">← Home</a><h2>Subclasses</h2>'+CLASSES.map(c=>`<a class="card" href="#class-${c}">${icon(c)}${c}<small>${inClass(c).length} subclass${inClass(c).length===1?'':'es'}</small></a>`).join('');
   }else if(CLASSES.includes(id.slice(6))&&id.startsWith('class-')){
     const c=id.slice(6);
-    $('main').innerHTML=`<a href="#subclasses">← All classes</a><h2>${c} Subclasses</h2>${inClass(c).map(card).join('')||'<p>No subclasses yet.</p>'}${canEdit?'<button id="new">+ New subclass</button>':''}`;
+    $('main').innerHTML=`<a href="#subclasses">← All classes</a><h2>${icon(c)}${c} Subclasses</h2>${inClass(c).map(card).join('')||'<p>No subclasses yet.</p>'}${canEdit?'<button id="new">+ New subclass</button>':''}`;
     if(canEdit)$('new').onclick=()=>edit(null,'',c);
   }else{
     const recent=Object.entries(pages).filter(([,p])=>p.category!=='Subclasses').sort((a,b)=>b[1].updated-a[1].updated).slice(0,8);
-    $('main').innerHTML=(canEdit?'<button id="new">+ New entry</button>':'')+'<a class="card" href="#subclasses"><b>Subclasses</b><small>Browse by class</small></a>'+(recent.length?'<h2>Recently updated</h2>'+recent.map(card).join(''):'');
+    $('main').innerHTML=(canEdit?'<button id="new">+ New entry</button>':'')+'<a class="card" href="#subclasses"><b>Subclasses</b><small>Browse by class</small></a><a class="card" href="#whats-new"><b>What’s New</b><small>Latest additions and changes</small></a>'+(recent.length?'<h2>Recently updated</h2>'+recent.map(card).join(''):'');
     if(canEdit)$('new').onclick=()=>edit(null);
   }
 }
@@ -107,10 +121,11 @@ function edit(id,parent='',cls=''){
   <label>Class (for subclasses)<select id="cl"><option value="">None</option>${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select></label>
   <label>Inside entry<select id="pa"><option value="">None (top level)</option>${sorted().filter(([k])=>{for(let x=k,n=0;x&&n<50;x=pages[x]?.parent,n++)if(x===id)return false;return true}).map(([k,v])=>`<option value="${k}">${esc(v.title)}</option>`).join('')}</select></label>
   <label>One-line summary<input id="s"></label><div id="fmt"><button data-l="## ">Heading</button><button data-l="### ">Subheading</button><button data-w="**">Bold</button><button data-w="*">Italic</button><button data-w="__">Underline</button><button data-w="~~">Strikethrough</button><button data-l="- ">List</button><button data-l="> ">Quote</button></div><div><button id="tb">Insert table</button><button id="ln">Insert entry link</button>${assets?'<button id="im">Add image</button><input id="file" type="file" accept="image/*" hidden>':''}</div>
+  <label>What changed (optional, shown in What’s New)<input id="n"></label>
   <label>Text<textarea id="b"></textarea></label>
   <small>## heading · **bold** · *italic* · - list · | table | rows | · [[Entry title]] or [[Entry title|shown text]] · [text](https://…) for web links</small>
   <p id="msg" role="status"></p><button id="save">Save</button><button id="cancel">Cancel</button>${id?'<button id="del">Delete</button>':''}`;
-  $('t').value=p.title;$('c').value=p.category;$('s').value=p.summary;$('cl').value=p.cls||'';$('pa').value=p.parent||'';$('b').value=p.body;
+  $('t').value=p.title;$('c').value=p.category;$('s').value=p.summary;$('n').value='';$('cl').value=p.cls||'';$('pa').value=p.parent||'';$('b').value=p.body;
   const done=h=>{editing=false;location.hash=h;show()};
   const fail=()=>$('msg').textContent='That didn’t save. Copy your text somewhere safe, then try again.';
   const add=t=>{const b=$('b');b.setRangeText(t,b.selectionStart,b.selectionEnd,'end');b.focus()};
@@ -127,8 +142,8 @@ function edit(id,parent='',cls=''){
   $('save').onclick=async()=>{
     const title=$('t').value.trim();if(!title){$('msg').textContent='Add a title first.';return}
     let key=id;
-    if(!key){const base=/^(home|subclasses|class-.*)$/.test(slug(title))?slug(title)+'-entry':slug(title);key=base;for(let n=2;pages[key];n++)key=base+'-'+n}
-    const doc={title,category:$('c').value,cls:$('cl').value,parent:$('pa').value,summary:$('s').value.trim(),body:$('b').value,updated:Date.now()};
+    if(!key){const base=/^(home|subclasses|whats-new|class-.*)$/.test(slug(title))?slug(title)+'-entry':slug(title);key=base;for(let n=2;pages[key];n++)key=base+'-'+n}
+    const doc={title,category:$('c').value,cls:$('cl').value,note:$('n').value.trim(),parent:$('pa').value,summary:$('s').value.trim(),body:$('b').value,updated:Date.now()};
     try{await db.doc('pages/'+key).set(doc);pages[key]=doc;done(key)}catch(e){fail()}
   };
   if(id)$('del').onclick=async e=>{
