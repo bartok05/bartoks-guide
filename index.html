@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bartok's Guide to the Canvas and it's Wonders</title>
 <meta name="claude:search" content="A wiki for a homebrew tabletop RPG expansion for D&D 5.5e. Readers browse and search subclasses, species, feats, spells, items and rules; the author adds and edits entries in the page. Parchment-style compendium.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 :root{--bg:#f6f6fb;--card:#fff;--ink:#1c1b29;--mute:#686780;--acc:#6541d8;--line:#e3e2ee}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101019;--card:#1a1a27;--ink:#ecebf6;--mute:#9d9cb6;--acc:#a890ff;--line:#2d2d40;color-scheme:dark}}
@@ -13,7 +13,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
 body::after{content:"";position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:5px;background:linear-gradient(90deg,#ef476f,#ff9f1c,#ffd166,#06d6a0,#118ab2,#8b5cf6)}
 .wrap{max-width:68rem;margin:auto;padding:2rem 1rem;display:flex;flex-wrap:wrap;align-items:flex-start;gap:1.5rem}
-header{width:100%}header a{font:700 clamp(1.5rem,4vw,2.2rem)/1.2 "Space Grotesk",system-ui,sans-serif;color:var(--ink);text-decoration:none}
+header{width:100%}header>div:first-child>a{font:700 clamp(1.5rem,4vw,2.2rem)/1.2 "Space Grotesk",system-ui,sans-serif;color:var(--ink);text-decoration:none}
 nav,main{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #0000000d}
 nav{flex:1 1 13rem;padding:1rem}main{flex:4 1 24rem;min-width:0;padding:1.5rem}
 a{color:var(--acc)}nav a{display:block;text-decoration:none;padding:.2rem .5rem;border-radius:8px}nav a:hover{background:var(--bg)}
@@ -36,18 +36,45 @@ button,nav a{transition:transform .15s,background .2s,color .2s}button:hover{tra
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 .toc{margin:1rem 0;padding:.6rem 1rem;border:1px solid var(--line);border-radius:12px}.toc summary{cursor:pointer;font-weight:700}.toc button{display:block;background:none;border:0;padding:.1rem 0;margin:0;color:var(--acc);text-align:left}.toc .H3{padding-left:1rem}h2,h3{scroll-margin-top:1rem}
-</style></head><body>
+header{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:flex-start}
+.search{position:relative;flex:0 1 18rem;margin-left:auto}.search input{margin:0;background:var(--card)}
+#side{position:absolute;z-index:5;right:0;left:0;margin-top:.4rem;max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.4rem;box-shadow:0 10px 30px #0004}
+#side a{display:block;text-decoration:none;padding:.3rem .6rem;border-radius:8px}#side a:hover{background:var(--bg)}
+.check{display:block;margin-bottom:.6rem}.check input{width:auto;margin:0 .4rem 0 0}
+header>div:first-child{flex:1 1 20rem;min-width:0}header button{order:3;margin:0}header>div:first-child>a{font-size:clamp(1.4rem,2.8vw,1.9rem)}
+#wn{display:flex;justify-content:center;align-items:center;gap:.5rem;margin-top:.5rem;padding:.45rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;font-weight:700}
+#wn:hover{border-color:var(--acc)}
+#wn.fresh{color:#fff;border-color:transparent;background:linear-gradient(90deg,#c2255c,#6541d8,#0b7285,#c2255c);background-size:300% 100%;animation:flow 6s linear infinite,pulse 1.8s ease-in-out infinite}
+#badge{background:#ffd166;color:#1c1b29;border-radius:99px;padding:0 .5rem;font-size:.75rem}#badge[hidden]{display:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 4px #8b5cf666}50%{box-shadow:0 0 20px #8b5cf6,0 0 6px #ef476f}}
+@media(prefers-reduced-motion:reduce){#wn.fresh{animation:none}}
+</style><style id="book">
+html:root:root{--bg:#15121a;--card:#201c27;--ink:#eee8df;--mute:#a99f98;--acc:#e0b25c;--line:#4a3d3a;--red:#a3293a;color-scheme:dark}
+body{font:16px/1.65 Inter,system-ui,sans-serif;background:radial-gradient(ellipse at top,#251d2c,var(--bg) 65%) fixed var(--bg)}
+h1,h2,h3,header>div:first-child>a{font-family:"Libre Baskerville",Georgia,serif;font-variant:small-caps;color:var(--acc)}
+header{border-bottom:1px solid var(--line);padding-bottom:1rem}
+h2{border-bottom:1px solid var(--line);padding-bottom:.3rem}
+main{border-radius:10px;border:1px solid var(--line);border-top:3px solid var(--red);box-shadow:0 10px 30px #0006}
+input,select,textarea,button,.card,#wn,#side{border-radius:8px}
+.card{background:#19151f;border:1px solid var(--line);border-left:4px solid var(--red)}
+.card:hover{border-color:var(--acc);box-shadow:0 8px 22px #0008}
+blockquote{background:#2a1c25;border-left:4px solid var(--red);border-radius:0 8px 8px 0}
+.toc{background:#19151f;border-radius:8px}
+table{border:1px solid var(--line)}td,th{border:0}tr:nth-child(even) td{background:#ffffff0a}tr:first-child td{background:#a3293a40;color:var(--acc);font-weight:700}
+#wn.fresh{background:linear-gradient(90deg,#a3293a,#6b3fb0,#1d6f78,#a3293a);background-size:300% 100%;color:#fff;border:1px solid var(--acc);animation:flow 6s linear infinite,glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 3px #e0b25c66}50%{box-shadow:0 0 18px #e0b25c}}
+@media(prefers-reduced-motion:reduce){#wn.fresh{animation:none}}
+</style><style>html body,body input,body select,body textarea,body button,body small,body summary{font-family:"Libre Baskerville",Georgia,serif}</style><style>.ci{width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:.3em;color:var(--acc)}</style></head><body>
 <div class="wrap">
-<header><a href="#home">Bartok's Guide to the Canvas and its Wonders</a><small>An expansion for D&amp;D 5.5e</small></header>
-<nav><input id="q" type="search" placeholder="Search…" aria-label="Search"><div id="side"></div></nav>
+<header><div><a href="#home">Bartok's Guide to the Canvas and its Wonders</a><small>An expansion for D&amp;D 5.5e</small></div><div class="search"><input id="q" type="search" placeholder="Search…" aria-label="Search"><div id="side" hidden></div><a id="wn" href="#whats-new">What’s New<span id="badge" hidden>New</span></a></div></header>
 <main id="main">Loading…</main>
 </div>
 <script src="entries.js"></script>
 <script>
-const CATS=['Subclasses','Species','Backgrounds','Feats','Spells','Items','Rules'];
+const MECH=['Subclasses','Species','Backgrounds','Feats','Spells','Items','Rules'],CATS=[...MECH,'Lore'];
 const CLASSES=['Artificer','Barbarian','Bard','Cleric','Druid','Fighter','Monk','Paladin','Ranger','Rogue','Sorcerer','Warlock','Wizard'];
-const ICONS={Artificer:'⚙️',Barbarian:'🪓',Bard:'🎵',Cleric:'☀️',Druid:'🌿',Fighter:'⚔️',Monk:'👊',Paladin:'🛡️',Ranger:'🏹',Rogue:'🗡️',Sorcerer:'🔮',Warlock:'👁️',Wizard:'📖'};
-const icon=c=>`<span aria-hidden="true">${ICONS[c]}</span> `;
+const ICONS={"Artificer": "<path d=\"M10.3 1h3.4l.5 3 1.7.7 2.5-1.8 2.4 2.4-1.8 2.5.7 1.7 3 .5v3.4l-3 .5-.7 1.7 1.8 2.5-2.4 2.4-2.5-1.8-1.7.7-.5 3h-3.4l-.5-3-1.7-.7-2.5 1.8-2.4-2.4 1.8-2.5-.7-1.7-3-.5v-3.4l3-.5.7-1.7-1.8-2.5 2.4-2.4 2.5 1.8 1.7-.7zM12 8.3a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 0 0 0-6.8z\" fill=\"currentColor\" fill-rule=\"evenodd\"/>", "Barbarian": "<path d=\"M11 1h2v22h-2z\" fill=\"currentColor\"/><path d=\"M11.200 5C8 5 6 4 4.500 2.500C2 5 1 7 1 9s1 4 3.500 6.500C6 14 8 13 11.200 13z\" fill=\"currentColor\"/><path d=\"M12.800 5C16 5 18 4 19.500 2.500C22 5 23 7 23 9s-1 4-3.500 6.500C18 14 16 13 12.800 13z\" fill=\"currentColor\"/>", "Bard": "<path d=\"M9 4l11-2v14.500a3.500 3 0 1 1-2-2.700V7l-7 1.300V19a3.500 3 0 1 1-2-2.700z\" fill=\"currentColor\" fill-rule=\"evenodd\"/>", "Cleric": "<path d=\"M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10z\" fill=\"currentColor\" fill-rule=\"evenodd\"/><path d=\"M12 1.500v2.500M12 20v2.500M1.500 12H4M20 12h2.500M4.600 4.600l1.800 1.800M17.600 17.600l1.800 1.800M19.400 4.600l-1.800 1.800M6.400 17.600l-1.800 1.800\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "Druid": "<path d=\"M21 3C9 3 4 8 4 14c0 1.500.4 2.700 1 3.700L3 20.500 4.500 22l2.300-2.700C16 22 21 14 21 3zM7.500 16.500c2-4 5-6.500 9-8.500-3 3-6 5.500-7.500 9.500z\" fill=\"currentColor\" fill-rule=\"evenodd\"/>", "Fighter": "<path d=\"M4 3l13 13M20 3L7 16M14 19l6-6M4 13l6 6M17 16l4 4M7 16l-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "Monk": "<path d=\"M3 5.500a2.100 2.100 0 0 1 4.200 0V11H3zM7.800 4a2.100 2.100 0 0 1 4.200 0v7H7.800zM12.600 4.500a2.100 2.100 0 0 1 4.200 0V11h-4.200zM17.400 6.500a1.800 1.800 0 0 1 3.600 0V11h-3.600z\" fill=\"currentColor\"/><path d=\"M3 12h11.500a2 2 0 0 1 0 4H9v1.200h6c2 0 3-1.500 3-3.200v-2h3v3c0 2.500-1.500 4-3 5v3H7v-3c-2.500-1.500-4-3.500-4-6z\" fill=\"currentColor\"/>", "Paladin": "<path d=\"M12 1.500L21 5v6c0 6-4 10-9 11.500C7 21 3 17 3 11V5zM11 6v4H8v2.500h3V18h2v-5.500h3V10h-3V6z\" fill=\"currentColor\" fill-rule=\"evenodd\"/>", "Ranger": "<path d=\"M6 2c11 3 11 17 0 20M6 2v20M2 12h19M17 8l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "Rogue": "<path d=\"M22 2l-2 7-8.500 8.500-5-5L15 4z\" fill=\"currentColor\" fill-rule=\"evenodd\"/><path d=\"M4 12l8 8M7 17l-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "Sorcerer": "<path d=\"M12 1l6 8-6 14L6 9zM12 4.200L8.200 9.400h7.600z\" fill=\"currentColor\" fill-rule=\"evenodd\"/>", "Warlock": "<path d=\"M1 12C4 6.500 8 4.500 12 4.500s8 2 11 7.500c-3 5.500-7 7.500-11 7.500S4 17.500 1 12zM12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10zM12 8.500c2 2 2 5 0 7-2-2-2-5 0-7z\" fill=\"currentColor\" fill-rule=\"evenodd\"/>", "Wizard": "<path d=\"M11 6C8.500 3.800 5 3.500 1 4.500v15c4-1 7.500-.700 10 1.500zM13 6c2.500-2.200 6-2.500 10-1.500v15c-4-1-7.500-.700-10 1.500z\" fill=\"currentColor\"/>"};
+const icon=c=>`<svg class="ci" viewBox="0 0 24 24" aria-hidden="true">${ICONS[c]}</svg> `;
 function toc(){
   const heads=[...$('main').querySelectorAll('h2,h3')];if(heads.length<2)return;
   const box=document.createElement('details');box.className='toc';box.open=true;box.innerHTML='<summary>Contents</summary>';
@@ -81,16 +108,20 @@ const sorted=()=>Object.entries(pages).sort((a,b)=>a[1].title.localeCompare(b[1]
 const card=([id,p])=>`<a class="card" href="#${id}">${esc(p.title)}<small>${esc(p.category)}${p.summary?' · '+esc(p.summary):''}</small></a>`;
 const kids=id=>sorted().filter(([,p])=>p.parent===id);
 function side(){
-  const q=$('q').value.toLowerCase();
-  const hits=sorted().filter(([,p])=>(p.title+' '+p.summary+' '+p.body).toLowerCase().includes(q));
-  const link=([id,p])=>`<a href="#${id}">${esc(p.title)}</a>`;
-  const tree=([id,p],seen)=>seen.has(id)?'':(seen.add(id),link([id,p])+'<div class="sub">'+kids(id).map(k=>tree(k,seen)).join('')+'</div>');
-  const seen=new Set();
-  $('side').innerHTML=q?hits.map(link).join('')||'<small>No matches</small>':CATS.filter(c=>c!=='Subclasses').map(c=>{const l=hits.filter(([,p])=>p.category===c&&!Object.hasOwn(pages,p.parent||''));
-    return l.length?`<h4>${c}</h4>`+l.map(e=>tree(e,seen)).join(''):''}).join('');
+  const q=$('q').value.trim().toLowerCase();
+  const hits=q?sorted().filter(([,p])=>(p.title+' '+p.summary+' '+p.body).toLowerCase().includes(q)):[];
+  $('side').hidden=!q;
+  $('side').innerHTML=hits.map(([id,p])=>`<a href="#${id}">${esc(p.title)}<small>${esc(p.category)}</small></a>`).join('')||'<small>No matches</small>';
+}
+const newsDate=p=>p.news??(p.note?p.updated:0);
+const latest=()=>Math.max(0,...Object.values(pages).map(newsDate));
+let seen=0;try{seen=Number(localStorage.getItem('seenNews'))||0}catch(e){}
+function mark(){
+  if(location.hash==='#whats-new'&&loaded){seen=latest();try{localStorage.setItem('seenNews',seen)}catch(e){}}
+  const fresh=latest()>seen;$('badge').hidden=!fresh;$('wn').classList.toggle('fresh',fresh);
 }
 function show(){
-  side();if(editing||!loaded)return;
+  mark();side();if(editing||!loaded)return;
   const id=location.hash.slice(1),p=Object.hasOwn(pages,id)?pages[id]:null;
   if(p){
     $('main').innerHTML=`<h1>${esc(p.title)}</h1><small>${Object.hasOwn(pages,p.parent||'')?`<a href="#${p.parent}">← ${esc(pages[p.parent].title)}</a> · `:''}${esc(p.category)} · Updated ${new Date(p.updated).toLocaleDateString()}</small>${md(p.body)}${kids(id).length?'<h2>In this entry</h2>'+kids(id).map(card).join(''):''}${canEdit?'<button id="edit">Edit</button><button id="addsub">+ Add sub-entry</button>':''}${comments?'<button id="suggest">Comment or suggest</button>':''}`;
@@ -99,8 +130,12 @@ function show(){
     if(canEdit){$('edit').onclick=()=>edit(id);$('addsub').onclick=()=>edit(null,id)}
   }else if(id==='whats-new'){
     const days={};
-    Object.entries(pages).sort((a,b)=>b[1].updated-a[1].updated).forEach(e=>{const d=new Date(e[1].updated).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});(days[d]=days[d]||[]).push(e)});
+    Object.entries(pages).filter(([,p])=>newsDate(p)).sort((a,b)=>newsDate(b[1])-newsDate(a[1])).forEach(e=>{const d=new Date(newsDate(e[1])).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});(days[d]=days[d]||[]).push(e)});
     $('main').innerHTML='<a href="#home">← Home</a><h2>What’s New</h2>'+(Object.entries(days).map(([d,l])=>`<h3>${d}</h3>`+l.map(([k,p])=>card([k,{...p,summary:p.note||p.summary}])).join('')).join('')||'<p>Nothing yet.</p>');
+  }else if(id==='rules'){
+    const l=sorted().filter(([,p])=>p.category==='Rules');
+    $('main').innerHTML='<a href="#home">← Home</a><h2>Rules</h2>'+(l.map(card).join('')||'<p>No rules yet.</p>')+(canEdit?'<button id="new">+ New rule</button>':'');
+    if(canEdit)$('new').onclick=()=>edit(null,'','','Rules');
   }else if(id==='subclasses'){
     $('main').innerHTML='<a href="#home">← Home</a><h2>Subclasses</h2>'+CLASSES.map(c=>`<a class="card" href="#class-${c}">${icon(c)}${c}<small>${inClass(c).length} subclass${inClass(c).length===1?'':'es'}</small></a>`).join('');
   }else if(CLASSES.includes(id.slice(6))&&id.startsWith('class-')){
@@ -108,24 +143,28 @@ function show(){
     $('main').innerHTML=`<a href="#subclasses">← All classes</a><h2>${icon(c)}${c} Subclasses</h2>${inClass(c).map(card).join('')||'<p>No subclasses yet.</p>'}${canEdit?'<button id="new">+ New subclass</button>':''}`;
     if(canEdit)$('new').onclick=()=>edit(null,'',c);
   }else{
-    const recent=Object.entries(pages).filter(([,p])=>p.category!=='Subclasses').sort((a,b)=>b[1].updated-a[1].updated).slice(0,8);
-    $('main').innerHTML=(canEdit?'<button id="new">+ New entry</button>':'')+'<a class="card" href="#subclasses"><b>Subclasses</b><small>Browse by class</small></a><a class="card" href="#whats-new"><b>What’s New</b><small>Latest additions and changes</small></a>'+(recent.length?'<h2>Recently updated</h2>'+recent.map(card).join(''):'');
+    const top=sorted().filter(([,p])=>!Object.hasOwn(pages,p.parent||''));
+    const mech=top.filter(([,p])=>!['Subclasses','Lore','Rules'].includes(p.category)),lore=top.filter(([,p])=>p.category==='Lore');
+    $('main').innerHTML=(canEdit?'<button id="new">+ New entry</button>':'')+'<h2>Player Options</h2><a class="card" href="#subclasses"><b>Subclasses</b><small>Browse by class</small></a>'+mech.map(card).join('')+'<h2>Mechanics</h2><a class="card" href="#rules"><b>Rules</b><small>How the Canvas and its Chroma work</small></a><h2>Lore</h2>'+(lore.map(card).join('')||'<p>No lore entries yet.</p>');
     if(canEdit)$('new').onclick=()=>edit(null);
   }
 }
-function edit(id,parent='',cls=''){
+function edit(id,parent='',cls='',cat=''){
   editing=true;
-  const p=id?pages[id]:{title:'',category:pages[parent]?.category||CATS[0],parent,cls,summary:'',body:TEMPLATE};
+  const p=id?pages[id]:{title:'',category:cat||pages[parent]?.category||CATS[0],parent,cls,summary:'',body:TEMPLATE};
   $('main').innerHTML=`<h2>${id?'Edit entry':'New entry'}</h2>
-  <label>Title<input id="t"></label><label>Category<select id="c">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>
-  <label>Class (for subclasses)<select id="cl"><option value="">None</option>${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select></label>
+  <label>Title<input id="t"></label><label>Category<select id="c"><optgroup label="Player Options">${MECH.filter(c=>c!=='Rules').map(c=>`<option>${c}</option>`).join('')}</optgroup><optgroup label="Mechanics"><option>Rules</option></optgroup><optgroup label="Lore"><option>Lore</option></optgroup></select></label>
+  <label id="clw">Class<select id="cl"><option value="">None</option>${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select></label>
   <label>Inside entry<select id="pa"><option value="">None (top level)</option>${sorted().filter(([k])=>{for(let x=k,n=0;x&&n<50;x=pages[x]?.parent,n++)if(x===id)return false;return true}).map(([k,v])=>`<option value="${k}">${esc(v.title)}</option>`).join('')}</select></label>
   <label>One-line summary<input id="s"></label><div id="fmt"><button data-l="## ">Heading</button><button data-l="### ">Subheading</button><button data-w="**">Bold</button><button data-w="*">Italic</button><button data-w="__">Underline</button><button data-w="~~">Strikethrough</button><button data-l="- ">List</button><button data-l="> ">Quote</button></div><div><button id="tb">Insert table</button><button id="ln">Insert entry link</button>${assets?'<button id="im">Add image</button><input id="file" type="file" accept="image/*" hidden>':''}</div>
-  <label>What changed (optional, shown in What’s New)<input id="n"></label>
+  <label class="check"><input id="an" type="checkbox"> Show this in What’s New</label>
+  <label>What changed (optional)<input id="n"></label>
   <label>Text<textarea id="b"></textarea></label>
   <small>## heading · **bold** · *italic* · - list · | table | rows | · [[Entry title]] or [[Entry title|shown text]] · [text](https://…) for web links</small>
   <p id="msg" role="status"></p><button id="save">Save</button><button id="cancel">Cancel</button>${id?'<button id="del">Delete</button>':''}`;
-  $('t').value=p.title;$('c').value=p.category;$('s').value=p.summary;$('n').value='';$('cl').value=p.cls||'';$('pa').value=p.parent||'';$('b').value=p.body;
+  $('t').value=p.title;$('c').value=p.category;$('s').value=p.summary;$('n').value='';$('an').checked=!id;$('n').oninput=()=>{if($('n').value)$('an').checked=true};$('cl').value=p.cls||'';$('pa').value=p.parent||'';$('b').value=p.body;
+  const cw=()=>$('clw').hidden=$('c').value!=='Subclasses';
+  $('c').onchange=cw;cw();
   const done=h=>{editing=false;location.hash=h;show()};
   const fail=()=>$('msg').textContent='That didn’t save. Copy your text somewhere safe, then try again.';
   const add=t=>{const b=$('b');b.setRangeText(t,b.selectionStart,b.selectionEnd,'end');b.focus()};
@@ -142,8 +181,12 @@ function edit(id,parent='',cls=''){
   $('save').onclick=async()=>{
     const title=$('t').value.trim();if(!title){$('msg').textContent='Add a title first.';return}
     let key=id;
-    if(!key){const base=/^(home|subclasses|whats-new|class-.*)$/.test(slug(title))?slug(title)+'-entry':slug(title);key=base;for(let n=2;pages[key];n++)key=base+'-'+n}
-    const doc={title,category:$('c').value,cls:$('cl').value,note:$('n').value.trim(),parent:$('pa').value,summary:$('s').value.trim(),body:$('b').value,updated:Date.now()};
+    if(!key){const base=/^(home|subclasses|whats-new|rules|class-.*)$/.test(slug(title))?slug(title)+'-entry':slug(title);key=base;for(let n=2;pages[key];n++)key=base+'-'+n}
+    const doc={title,category:$('c').value,cls:$('c').value==='Subclasses'?$('cl').value:'',parent:$('pa').value,summary:$('s').value.trim(),body:$('b').value};
+    const announce=$('an').checked,changed=!id||Object.keys(doc).some(k=>(doc[k]||'')!==(p[k]||''));
+    if(!changed&&!announce){done(key);return}
+    const now=Date.now();
+    Object.assign(doc,{updated:changed?now:p.updated,news:announce?now:(id?newsDate(p):0),note:announce?$('n').value.trim():(p.note||'')});
     try{await db.doc('pages/'+key).set(doc);pages[key]=doc;done(key)}catch(e){fail()}
   };
   if(id)$('del').onclick=async e=>{
@@ -152,7 +195,7 @@ function edit(id,parent='',cls=''){
   };
 }
 $('q').oninput=side;
-addEventListener('hashchange',()=>{editing=false;show()});
+addEventListener('hashchange',()=>{$('q').value='';editing=false;show()});
 if(!window.ENTRIES){$('main').textContent='entries.js is missing or has an error.'}
 else{
   pages=window.ENTRIES;loaded=true;

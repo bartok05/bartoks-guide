@@ -1,4 +1,4 @@
-window.FEEDBACK_URL = "";
+window.FEEDBACK_URL = 'https://forms.gle/zGH6dpSUdd1EAbAz6';
 window.ENTRIES = {
  "college-of-the-brush": {
   "title": "College of the Brush",
@@ -103,5 +103,16 @@ window.ENTRIES = {
   "summary": "Make your enemies bleed and empower yourself.",
   "body": "> *Flavor text placeholder*\n\n## Level 3 Features\n\n### Blood-spilling Sequence\n\nWhile you are raging, the first time you hit a creature with an attack, you can add an extra 1d4 Radiant damage to that attack. If you hit a creature on your next attack, you can add 1d6 Radiant damage to that attack. You can use this feature to deal extra Radiant damage scaling by one die size, up to 1d12, as long as you continue hitting. (1d4 - 1d6 - 1d8 - 1d10 - 1d12)\n\nIf you miss an attack or don't hit a creature for 1 round, the extra damage resets to 1d4.\n\n## Level 6 Features\n\n### Bleed Chroma\n\nStarting at level 6, when you hit a creature with a melee attack and add the extra damage from Blood-spilling Sequence, if you roll the maximum number possible for the extra damage die you can cause the creature to spill its blood onto the ground, generating a Chroma pool in a space within 5 feet of it. \n\n### Gut-fest\n\nAs a bonus action, you can consume any number of Chroma pools within 5 feet of you. You gain 5 temporary hit points for each Chroma pool consumed, those pools are then no longer usable. You can use this feature a number of times equal to your Proficiency bonus and regain all expended uses when you finish a long rest. \n\n## Level 10 Features\n\n## Level 14 Features",
   "updated": 1798564454223
+ },
+ "chroma-pool": {
+  "title": "Chroma Pool",
+  "category": "Rules",
+  "cls": "",
+  "parent": "",
+  "summary": "Puddles of liquid color left behind by magic.",
+  "body": "> *Chroma is the energy that makes up everything in the universe. It manifests in the world in many ways, and all living beings have some of it inside them. It can appear as crystals, as light or in the blood of a creature, always in flashing colors.*\n\n## What Is a Chroma Pool?\n\nA Chroma Pool looks like a puddle of liquid light and color, and occupies a 5-by-5-foot square. Chroma Pools are sometimes found in the wild.\n\n## Creating Chroma Pools\n\nA Chroma Pool appears when a creature casts a spell or activates an innate magical trait. **Cantrips do not create Chroma Pools.**\n\nUnless stated otherwise, the pool appears:\n\n- at the point where the spell is cast or the trait is activated, or\n- in a space right next to the target, if the pool appears after an attack roll.\n\nAt the DM's discretion, Chroma Pools can also appear elsewhere.\n\n### Multiple Targets and Areas of Effect\n\n- **Several targets:** a spell with several targets, such as Scorching Ray, creates one pool for each beam or similar effect.\n- **Area of effect:** a spell with an area of effect creates one pool next to the spell's point of origin.\n\n### Limited Space\n\nChroma Pools cannot stack. If a pool would appear and there is no free 5-by-5-foot space within 5 feet of the target or point of origin, no pool is created.\n\n## Standing in a Chroma Pool\n\nA Chroma Pool is not Difficult Terrain by itself. A larger pool might be, at the DM's discretion.\n\n## Duration and Use\n\nChroma Pools vary in power. A pool that appears during normal gameplay or combat goes stale after 1 minute, or once it is used by an ability that interacts with it, such as the Barbarian's [[Path of Bloodlust|Gut-fest]].\n\n## Larger Chroma Pools\n\nLarger Chroma Pools may still contain magical energy, and can be used for magical purposes at the DM's discretion.",
+  "updated": 1798569386129,
+  "news": 1798569386129,
+  "note": "New rule."
  }
 };
